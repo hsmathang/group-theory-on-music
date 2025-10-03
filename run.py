@@ -1,5 +1,7 @@
 import errno
 import os
+import signal
+import sys
 
 import app as app_module
 from app import create_app
@@ -29,6 +31,25 @@ def main():
     candidates = [port] + list(range(port + 1, port + 11))
     last_err: OSError | None = None
     started = False
+    # Trap Ctrl+C / Ctrl+Break for clean shutdown on Windows
+    def _stop_handler(signum, frame):
+        try:
+            print("\n[stop] Signal received, shutting down...")
+            if hasattr(app_module, "socketio") and app_module.socketio:
+                app_module.socketio.stop()
+        finally:
+            sys.exit(0)
+
+    try:
+        signal.signal(signal.SIGINT, _stop_handler)
+    except Exception:
+        pass
+    if hasattr(signal, "SIGBREAK"):
+        try:
+            signal.signal(signal.SIGBREAK, _stop_handler)
+        except Exception:
+            pass
+
     for idx, candidate in enumerate(candidates):
         try:
             print(
@@ -55,4 +76,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
