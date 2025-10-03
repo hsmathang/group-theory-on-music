@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Exploración de Simetrías Musicales</title>
+    <link rel="stylesheet" href="/static/css/styles.css" />
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Exploración de Simetrías Musicales</h1>
+      <p class="subtitle">Armonía negativa en tiempo real</p>
+    </header>
+
+    <main>
+      <section class="toolbar">
+        <div class="status-line"><span id="midi-status">MIDI: conectando…</span></div>
+        <div class="controls">
+          <label>Eje de simetría
+            <select id="axis-select"></select>
+          </label>
+          <label>Puerto MIDI
+            <select id="midi-port"></select>
+          </label>
+          <label><input type="checkbox" id="audio-toggle" /> Reproducir audio local</label>
+          <label><input type="checkbox" id="show-negative" checked /> Mostrar polígono negativo</label>
+          <label><input type="checkbox" id="hold-keys" /> Mantener notas (hold)</label>
+          <button id="clear-btn" class="btn">Limpiar</button>
+          <button id="panic-btn" class="btn" title="Cortar sonido local">Pánico</button>
+        </div>
+      </section>
+
+      <section class="visuals">
+        <div class="panel">
+          <h2>Círculo cromático</h2>
+          <canvas id="circle-canvas" width="700" height="520"></canvas>
+        </div>
+        <div class="panel">
+          <h2>Teclado (88 teclas)</h2>
+          <div id="piano" class="piano"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Acorde detectado</h2>
+        <div id="chord-current" class="chord-box">—</div>
+        <div id="chord-negative" class="chord-box muted">—</div>
+      </section>
+
+      <section>
+        <h2>Evento actual</h2>
+        <div id="event-box" class="box"></div>
+      </section>
+
+      <section>
+        <h2>Ayuda</h2>
+        <p>
+          1. Conecta tu teclado MIDI y selecciónalo en el menú “Puerto MIDI”. 2. Activa “Reproducir audio local” si deseas escuchar desde el navegador (los controladores externos suenan por su cuenta). La app dibuja un polígono con las clases de altura activas sobre el círculo cromático; la línea punteada indica el eje de simetría de armonía negativa.
+        </p>
+      </section>
+    </main>
+
+    <script src="/static/js/main.js"></script>
+  </body>
+  </html>

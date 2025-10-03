@@ -1,0 +1,10 @@
+Flask==2.2.5
+Flask-SocketIO==5.3.3
+eventlet==0.33.3
+# MIDI ahora se lee vía Web MIDI API en el navegador (Chrome/Edge),
+# por lo que no requerimos librerías MIDI nativas en Python.
+# Si en el futuro deseas volver a MIDI en Python, instala:
+#   Mido>=1.2.10
+#   python-rtmidi>=1.5.8  # versiones con wheel para Windows
+music21==8.1.0  # opcional; comentar si no se usa
+python-dotenv==1.0.1

@@ -1,0 +1,47 @@
+:root {
+  --bg-1: #0e1117;
+  --bg-2: #0b0f15;
+  --panel: #141a22;
+  --ink-1: #e6edf3;
+  --ink-2: #9fb0c6;
+  --accent: #7aa2f7;
+  --accent-2: #a77bf3;
+  --good: #7ee787;
+  --warn: #e3b341;
+  --bad: #ff7b72;
+}
+
+body { font-family: Inter, system-ui, Arial, sans-serif; margin: 0; padding: 0 24px 48px; background: radial-gradient(1200px 800px at 10% -10%, #122036, var(--bg-1)), var(--bg-2); color: var(--ink-1); }
+header { padding: 24px 0 12px; border-bottom: 1px solid #1f2630; }
+.subtitle { color: var(--ink-2); margin-top: -6px; }
+main { max-width: 1200px; margin: 0 auto; }
+section { margin: 24px 0; }
+.box { border: 1px solid #263141; padding: 12px; border-radius: 12px; background: #111722; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; color: var(--ink-2); }
+.toolbar { display: grid; gap: 12px; grid-template-columns: 1fr; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+label { color: var(--ink-2); font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
+select { background: #111a28; color: var(--ink-1); border: 1px solid #283549; border-radius: 8px; padding: 6px 8px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+.btn { padding: 8px 12px; background: linear-gradient(180deg, #2a3242, #1d2431); color: var(--ink-1); border: 1px solid #2b3443; border-radius: 8px; cursor: pointer; }
+.btn:hover { filter: brightness(1.05); }
+.status-line { color: var(--ink-2); }
+
+.visuals { display: grid; grid-template-columns: 1fr; gap: 24px; }
+.panel { background: var(--panel); border: 1px solid #253141; border-radius: 14px; padding: 14px 16px; }
+.panel h2 { margin: 4px 0 12px; }
+.chord-box { font-size: 18px; padding: 8px 10px; border-radius: 10px; border: 1px solid #29384b; background: #0f1622; margin: 6px 0; }
+
+/* Piano 88 teclas (SVG) */
+.piano { position: relative; overflow-x: auto; border: 1px solid #263141; border-radius: 12px; background: #0c121b; padding: 12px; }
+.piano svg { display: block; height: 180px; }
+.piano .white { fill: #f4f7fb; stroke: #b9c3d3; }
+.piano .black { fill: #262f42; stroke: #1e2533; }
+.piano .white.on { fill: #9ec7ff; }
+.piano .black.on { fill: #7aa2f7; }
+.piano .label { fill: #2b3850; font-size: 10px; }
+
+/* Circle canvas holder */
+#circle-canvas { width: 100%; max-width: 740px; height: auto; display: block; margin: 0 auto; background: conic-gradient(from 0deg, #0e1622, #0e1724); border-radius: 16px; border: 1px solid #253141; }
+
+/* Small helpers */
+.muted { color: var(--ink-2); }
